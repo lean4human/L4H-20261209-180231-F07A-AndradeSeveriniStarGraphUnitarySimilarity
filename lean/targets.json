@@ -24,6 +24,30 @@
           "value": "酉相似性给出了同一量子星形图的两种演化矩阵之间的酉坐标变换，可在薛定谔方法与格林函数方法之间对应各个特征空间。"
         }
       },
+      "review": {
+        "boundary_cases": "The minimum size n = 2 has one edge and two amplitude coordinates, so the central transmission case is empty. The target requires strictly positive wavenumber and lengths.",
+        "correspondence": {
+          "conclusion": "For every choice satisfying those premises, there is a unitary matrix w indexed by the same amplitude coordinates with w * (S * D) * star w = D * S.",
+          "correspondence": "Leaf i corresponds to the zero-based leaf index i − 2. The second Fin component selects a or b. The entries and product order in the frozen README and Lean agree with the paper under this identification.",
+          "definitions": "Page 3 Eqs. (9)–(12) and (16)–(18) give the amplitude order, the scattering entries, the repeated propagation phases and the two products. They agree with the two Lean matrix definitions on Fin (n − 1) × Fin 2.",
+          "hypotheses": "The frozen statement uses the paper’s metric-star setting at positive real k with positive real edge lengths and unitary global scattering. Equation (5) and page 3 supply the scattering premise at the chosen k.",
+          "reviewer": "site-review-vUqFUMrmbyz5BCQkRItTVo9lcULZwdc9mvPoMPeHpVg",
+          "scope": "The scope is the two matrices of the quantum star model in Claim 1 for all n ≥ 2. The physical boundary-condition derivation is represented by the fixed-k unitary scattering premise.",
+          "source_statement": "Claim 1 on page 4 of arXiv:1808.01154v2 asserts that the two quantum star-graph evolution maps are unitarily similar. The ensuing paragraph states the intended generality in n."
+        },
+        "dependencies": "The frozen Lean file imports Mathlib and supplies both local definitions. The source correspondence uses the paper’s equations and Claim 1. The separately prepared Solution imports the pinned TrureTuring result.",
+        "domains": "The size is natural, the two-dimensional coordinate label and the leaf label are finite types, the amplitudes are complex, the phase parameters are real, and the evolution and conjugating matrices have complex entries.",
+        "evidence": {
+          "audit_sha256": "90b2683e4fcd41fa1f4a36ff711d29f2430132b7db96c534ca3d4754aa191a93",
+          "owner_pull_request": 1,
+          "proposal_sha256": "97ce54d7954db98390ae219e85c432e2282ddbdfc6043b976c0054352c1534c9"
+        },
+        "nonvacuity": "For every n ≥ 2 take k and all lengths equal to 1, all leaf reflection amplitudes and central reflection equal to 1, and central transmission equal to 0. The resulting S swaps the two amplitudes on each edge and is unitary.",
+        "preparer": "site-publication-10ac0c4a907fc14ae0605f1157f37a1636b6c5c6",
+        "reviewer": "site-review-vUqFUMrmbyz5BCQkRItTVo9lcULZwdc9mvPoMPeHpVg",
+        "source_sha256": "bef58966ca5837fde5c732c4b83d90bc2b7c559c0130b1c971fc0b6c23bb6002",
+        "target_digest": "c42f145714c8504f40ae02028bcf6999d21aadc84491158d38dc4f7f686ac7f1"
+      },
       "source": {
         "authors": [
           "Fabiano M. Andrade",
@@ -35,7 +59,7 @@
         "revision": "10ac0c4a907fc14ae0605f1157f37a1636b6c5c6",
         "sha256": "bef58966ca5837fde5c732c4b83d90bc2b7c559c0130b1c971fc0b6c23bb6002"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c42f145714c8504f40ae02028bcf6999d21aadc84491158d38dc4f7f686ac7f1"
     }
   }
