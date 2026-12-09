@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n = 2 there is one leaf and the matrix is 2 by 2. The implication restricts the represented star sizes to n ≥ 2.",
+      "clause": "star-size-and-index",
+      "conclusion": "For each eligible size the conclusion concerns square matrices indexed by Fin (n − 1) × Fin 2, with two coordinates per edge.",
+      "definitions": "The center is vertex 1 and the n − 1 values of Fin (n − 1) index the leaves 2 through n by adding two to the zero-based index.",
+      "dependencies": "Page 2 defines the star by the central degree n − 1. Equations (9)–(12) on page 3 label the center and order the two amplitudes for every edge.",
+      "hypotheses": "The lower bound selects stars with at least one metric edge, as used in the paper’s evolution matrices and finite checks starting at n = 2.",
+      "nonvacuity": "At the first eligible size, the single leaf and its two amplitude coordinates give a concrete index set of cardinality two.",
+      "quantifiers": "The outer universal binder ranges over natural numbers n, with an implication imposing 2 ≤ n on each instance.",
+      "scope_and_credit": "The index type encodes the star-graph convention used by Fabiano M. Andrade and Simone Severini in Claim 1 of arXiv:1808.01154v2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 2 the length and leaf-amplitude functions each have one value. The transmission parameter has no off-diagonal leaf pair on which to act.",
+      "clause": "amplitudes-lengths-and-wavenumber",
+      "conclusion": "For each such choice with unitary scattering, the required similarity relates the two evolution matrices evaluated at those same parameters.",
+      "definitions": "The function r gives a complex reflection at each leaf, r1 and t1 are the shared complex amplitudes at the center, and k and ℓ have real values.",
+      "dependencies": "Metric lengths come from page 1, the wavenumber from Eq. (1) and the positive-wavenumber discussion on page 3, and amplitudes from Eqs. (4) and (12).",
+      "hypotheses": "The implication 0 < k fixes the positive-wavenumber setting and the binder ∀ i, 0 < ℓ i requires every edge length to be positive.",
+      "nonvacuity": "Taking k = 1 and setting every length to 1 gives positive parameters at any eligible size. The excerpt permits the fixed amplitudes r_i = r1 = 1 and t1 = 0.",
+      "quantifiers": "After n is fixed, the leaf amplitudes, two central amplitudes, wavenumber and edge-length function are universally quantified.",
+      "scope_and_credit": "The frozen statement uses pointwise scattering data at the chosen k, following the paper’s possible energy dependence and its symmetric star matrix.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 2 there are only the two same-edge reflection entries r_2 and r1. The condition j ≠ i has no eligible ordered pair of leaves.",
+      "clause": "scattering-entries",
+      "conclusion": "The if branches reproduce the three specified cases and the zero case of the frozen formula, with the first component carrying the leaf index.",
+      "definitions": "Rows with second index 0 have only the same-edge column 1 entry r_i. Rows with second index 1 use r1 in the same-edge column 0 and t1 in other column 0 positions.",
+      "dependencies": "Page 3 Eq. (12) supplies the blocks, Eq. (10) supplies the amplitude order, and page 2 Eq. (4) identifies reflection and transmission data.",
+      "hypotheses": "The matrix is defined for all complex amplitude data. The target separately assumes this matrix is unitary for the physical scattering setting.",
+      "nonvacuity": "For all leaf reflections and the central reflection equal to 1 and transmission equal to 0, S swaps the two coordinates on each edge and is unitary.",
+      "quantifiers": "The definition assigns one complex entry to every ordered pair p, q of amplitude coordinates for the chosen star and amplitudes.",
+      "scope_and_credit": "The matrix is the explicit star scattering matrix from Andrade and Severini, with Fin indices encoding the entries of their Eq. (12).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "On the one-edge star D has the same z_{12} on its two diagonal positions, and the definition works for any other eligible size.",
+      "clause": "diagonal-propagation",
+      "conclusion": "The repeated diagonal entries are exactly z_{12}, z_{12}, through z_{1n}, z_{1n}, matching the phase convention in the frozen statement.",
+      "definitions": "The diagonal value at p is Complex.exp (Complex.I * k * ℓ p.1), so the two coordinates of each leaf share the phase and off-diagonal values are zero.",
+      "dependencies": "Page 2 gives z_{ij} = exp(i k ℓ_{ij}) and page 3 below Eq. (11) writes the repeated diagonal entries explicitly.",
+      "hypotheses": "The physical target takes real positive k and every length real and positive. The diagonal definition evaluates those inputs as complex real embeddings.",
+      "nonvacuity": "With all lengths equal to 1 and k = 1 the diagonal exists for every eligible n and each diagonal entry has complex modulus one.",
+      "quantifiers": "For each k and edge-length function ℓ the definition ranges over all coordinate pairs of the same square matrix type as S.",
+      "scope_and_credit": "The propagation matrix transcribes the metric data of the paper and uses the same leaf index as its scattering matrix.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For one edge the condition reduces to the two reflection amplitudes having modulus one, since S is an off-diagonal two-by-two matrix.",
+      "clause": "scattering-unitarity",
+      "conclusion": "This premise identifies the paper’s physical regime in which both products with the unitary propagation matrix are unitary.",
+      "definitions": "Membership in Matrix.unitaryGroup on the amplitude index type states that the square complex scattering matrix has conjugate transpose as inverse.",
+      "dependencies": "Equation (5) on page 2 expresses vertex unitarity. Page 3 explicitly states that those relations imply that the star scattering matrix is unitary.",
+      "hypotheses": "The source derives global scattering unitarity from the vertex relations in Eq. (5). The frozen target takes the corresponding matrix property as a hypothesis.",
+      "nonvacuity": "At every n ≥ 2 choosing r_i = r1 = 1 and t1 = 0 gives an involutive permutation matrix S and satisfies its unitary membership condition.",
+      "quantifiers": "For every admitted n and parameter choice, the final antecedent requires S to be unitary at the chosen wavenumber.",
+      "scope_and_credit": "The frozen target records the global consequence used for Claim 1 at the chosen k, following the paper’s physical setting and allowing explicit matrix data.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n = 2 the one repeated phase is scalar on the amplitude space, so the two products coincide and still fit the similarity question.",
+      "clause": "evolution-products",
+      "conclusion": "In the Lean equality the factor inside conjugation is S * D and the right-hand side is D * S, preserving the direction written in the frozen question.",
+      "definitions": "Schrödinger evolution is S times D, and Green’s-function evolution is D times S. The common matrix indices let the statement compare them by conjugation.",
+      "dependencies": "Equation (11) on page 3 gives the Schrödinger order, Eq. (18) gives the Green’s-function order, and Claim 1 on page 4 compares those maps.",
+      "hypotheses": "The same positive-wavenumber, positive-length and scattering-unitarity assumptions apply to both products.",
+      "nonvacuity": "The matched matrix types make both products well-defined for the unitary-scattering example r_i = r1 = 1 and t1 = 0 at any n ≥ 2.",
+      "quantifiers": "The two products use the same fixed matrices S and D for each universally quantified choice of parameters satisfying the hypotheses.",
+      "scope_and_credit": "The notation represents the two evolution matrices of the same quantum star studied by Andrade and Severini, with all factors evaluated at the same k.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 2 the evolution products agree because both propagation coordinates have the same phase. The identity of size two is an eligible example of a witness.",
+      "clause": "unitary-similarity",
+      "conclusion": "The equality is w * (S * D) * star w = D * S, which is the positive unitary-similarity proposition expressed by Claim 1.",
+      "definitions": "The witness w is a square complex matrix of size 2(n − 1), membership in Matrix.unitaryGroup imposes unitarity, and star w is its conjugate transpose.",
+      "dependencies": "Claim 1 on page 4 states unitary similarity. Theorem 1 gives equality of eigenvalues with multiplicities, which yields the claim by the finite-dimensional spectral theorem for the two unitary matrices of page 3.",
+      "hypotheses": "The witness is required for each admissible choice of n, amplitudes, positive k and lengths, with S unitary. The readout uses the same parameters throughout.",
+      "nonvacuity": "Positive lengths and wavenumber together with the scattering matrix swapping coordinate pairs give admissible data at every n ≥ 2.",
+      "quantifiers": "The unitary witness is existentially quantified inside all star and parameter quantifiers and after the three physical premises, so it may vary by instance.",
+      "scope_and_credit": "Andrade and Severini state Claim 1 and prove the spectral result that entails it in this scope. The pinned TrureTuring result supplies a Lean proof with the same matrices and broader parameter hypotheses.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "97ce54d7954db98390ae219e85c432e2282ddbdfc6043b976c0054352c1534c9",
+  "repository": "lean4human/L4H-20261209-180231-F07A-AndradeSeveriniStarGraphUnitarySimilarity",
+  "reviewer_operation": "site-review-vUqFUMrmbyz5BCQkRItTVo9lcULZwdc9mvPoMPeHpVg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The clauses cover the star size and indexing, the complex amplitudes and real phase parameters, the scattering and diagonal matrices, the physical unitarity hypothesis, the two distinct orders of multiplication and the existential unitary conjugation. The frozen English and Chinese statements and assumptions express the same conditions. The paper’s Theorem 1 and the unitarity on page 3 entail the Claim 1 similarity in this scope. The fixed TrureTuring result has the identical products and conclusion for the target’s parameter choices.",
+  "source_digest": "bef58966ca5837fde5c732c4b83d90bc2b7c559c0130b1c971fc0b6c23bb6002",
+  "target_id": "proposition"
+}

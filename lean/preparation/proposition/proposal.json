@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Take a star with $n\\ge 2$ vertices, center $1$, and leaves $2,\\ldots,n$.",
+      "id": "star-size-and-index",
+      "lean_fragment": "∀ n : ℕ, 2 ≤ n → ∀ (r : Fin (n - 1) → ℂ) (r1 t1 : ℂ) (k : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each leaf $i$, let $\\ell_{1i}>0$ be the edge length and let $r_i\\in\\mathbb C$ be its reflection amplitude. Let $r_1,t_1\\in\\mathbb C$ be the common reflection and transmission amplitudes at the center, and fix a real wavenumber $k>0$.",
+      "id": "amplitudes-lengths-and-wavenumber",
+      "lean_fragment": "  ∀ n : ℕ, 2 ≤ n → ∀ (r : Fin (n - 1) → ℂ) (r1 t1 : ℂ) (k : ℝ)\n    (ℓ : Fin (n - 1) → ℝ),\n    0 < k →\n    (∀ i, 0 < ℓ i) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In the amplitude order $(a_{12},b_{12},\\ldots,a_{1n},b_{1n})$, the scattering matrix $S$ is defined by the entries below. The indices $(i,0)$ and $(i,1)$ select the coordinates $a_{1i}$ and $b_{1i}$, respectively.\n\n$$\nS_{(i,a),(j,b)} =\n\\begin{cases}\nr_i & a=0,\\ b=1,\\ j=i,\\\\\nr_1 & a=1,\\ b=0,\\ j=i,\\\\\nt_1 & a=1,\\ b=0,\\ j\\ne i,\\\\\n0 & \\text{otherwise}.\n\\end{cases}\n$$",
+      "id": "scattering-entries",
+      "lean_fragment": "noncomputable def AndradeSeveriniClaim1.scatteringMatrix {n : ℕ}\n    (r : Fin (n - 1) → ℂ) (r1 t1 : ℂ) :\n    Matrix (Fin (n - 1) × Fin 2) (Fin (n - 1) × Fin 2) ℂ :=\n  fun p q =>\n    if p.2 = 0 then\n      if q.1 = p.1 ∧ q.2 = 1 then r p.1 else 0\n    else if q.2 = 1 then 0 else if q.1 = p.1 then r1 else t1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Put $z_{1i}=e^{\\mathrm i k\\ell_{1i}}$ and $D=\\operatorname{diag}(z_{12},z_{12},\\ldots,z_{1n},z_{1n})$.",
+      "id": "diagonal-propagation",
+      "lean_fragment": "noncomputable def AndradeSeveriniClaim1.propagationMatrix {n : ℕ}\n    (k : ℝ) (ℓ : Fin (n - 1) → ℝ) :\n    Matrix (Fin (n - 1) × Fin 2) (Fin (n - 1) × Fin 2) ℂ :=\n  Matrix.diagonal fun p => Complex.exp (Complex.I * k * ℓ p.1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Assume $S$ is unitary, as required by the paper’s scattering model.",
+      "id": "scattering-unitarity",
+      "lean_fragment": "    AndradeSeveriniClaim1.scatteringMatrix r r1 t1 ∈\n      Matrix.unitaryGroup (Fin (n - 1) × Fin 2) ℂ →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every such choice, are the Schrödinger evolution matrix $U^S_{S_n}(k)=SD$ and the Green’s-function evolution matrix $U^G_{S_n}(k)=DS$ unitarily similar?",
+      "id": "evolution-products",
+      "lean_fragment": "      w * (AndradeSeveriniClaim1.scatteringMatrix r r1 t1 *\n        AndradeSeveriniClaim1.propagationMatrix k ℓ) * star w =\n        AndradeSeveriniClaim1.propagationMatrix k ℓ *\n          AndradeSeveriniClaim1.scatteringMatrix r r1 t1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Equivalently, does there exist a unitary matrix $W$ of size $2(n-1)$ such that\n\n$$\nW(SD)W^\\ast=DS.\n$$",
+      "id": "unitary-similarity",
+      "lean_fragment": "    ∃ w ∈ Matrix.unitaryGroup (Fin (n - 1) × Fin 2) ℂ,\n      w * (AndradeSeveriniClaim1.scatteringMatrix r r1 t1 *\n        AndradeSeveriniClaim1.propagationMatrix k ℓ) * star w =\n        AndradeSeveriniClaim1.propagationMatrix k ℓ *\n          AndradeSeveriniClaim1.scatteringMatrix r r1 t1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-10ac0c4a907fc14ae0605f1157f37a1636b6c5c6",
+  "reading": {
+    "en": {
+      "contribution": "The target states unitary similarity for every star size with positive edge lengths and positive wavenumber and with unitary scattering. The similarity identifies the two evolutions and transports their eigenspaces.",
+      "credit": "Fabiano M. Andrade and Simone Severini state Claim 1 and report checks for n = 2, 3, 4, 5 in arXiv:1808.01154v2. Their Theorem 1 and the stated unitarity entail the claim by the spectral theorem. The cited TrureTuring declaration formally proves the corresponding unitary conjugation in a broader parameter range.",
+      "motivation": "The two constructions use the same scattering and propagation matrices in opposite orders. A unitary change of coordinates identifies their evolution on the amplitude space of the same quantum star.",
+      "statement": "Take a star with $n\\ge 2$ vertices, center $1$, and leaves $2,\\ldots,n$. For each leaf $i$, let $\\ell_{1i}>0$ be the edge length and let $r_i\\in\\mathbb C$ be its reflection amplitude. Let $r_1,t_1\\in\\mathbb C$ be the common reflection and transmission amplitudes at the center, and fix a real wavenumber $k>0$.\n\nPut $z_{1i}=e^{\\mathrm i k\\ell_{1i}}$ and $D=\\operatorname{diag}(z_{12},z_{12},\\ldots,z_{1n},z_{1n})$. In the amplitude order $(a_{12},b_{12},\\ldots,a_{1n},b_{1n})$, the scattering matrix $S$ is defined by the entries below. The indices $(i,0)$ and $(i,1)$ select the coordinates $a_{1i}$ and $b_{1i}$, respectively.\n\n$$\nS_{(i,a),(j,b)} =\n\\begin{cases}\nr_i & a=0,\\ b=1,\\ j=i,\\\\\nr_1 & a=1,\\ b=0,\\ j=i,\\\\\nt_1 & a=1,\\ b=0,\\ j\\ne i,\\\\\n0 & \\text{otherwise}.\n\\end{cases}\n$$\n\nAssume $S$ is unitary, as required by the paper’s scattering model. For every such choice, are the Schrödinger evolution matrix $U^S_{S_n}(k)=SD$ and the Green’s-function evolution matrix $U^G_{S_n}(k)=DS$ unitarily similar? Equivalently, does there exist a unitary matrix $W$ of size $2(n-1)$ such that\n\n$$\nW(SD)W^\\ast=DS.\n$$",
+      "title": "Andrade–Severini Claim 1 on unitary similarity of star-graph evolution maps"
+    },
+    "zh": {
+      "contribution": "冻结目标在正波数、正边长及散射矩阵为酉矩阵的前提下，对每个至少有两个顶点的星形图断言两种演化酉相似。该酉变换也对应两种演化的特征空间。",
+      "credit": "Fabiano M. Andrade 与 Simone Severini 在 arXiv:1808.01154v2 中提出断言 1，并报告顶点数为 2、3、4、5 的检验。同版定理 1 与两张矩阵的酉性经谱定理推出断言。所引 TrureTuring 声明在更广的参数范围内形式化证明了相同方向的酉共轭。",
+      "motivation": "薛定谔方法和格林函数方法以相反顺序相乘同一散射矩阵与传播矩阵。酉坐标变换把同一量子星形图的两种演化联系起来。",
+      "statement": "设星形图有 $n\\ge 2$ 个顶点，中心为 $1$，叶顶点为 $2,\\ldots,n$。对每个叶顶点 $i$，令 $\\ell_{1i}>0$ 为边长，$r_i\\in\\mathbb C$ 为该叶顶点的反射振幅。令 $r_1,t_1\\in\\mathbb C$ 为中心处各入射边共用的反射振幅和各不同边之间共用的透射振幅。取实波数 $k>0$。\n\n令 $z_{1i}=e^{\\mathrm i k\\ell_{1i}}$ 及 $D=\\operatorname{diag}(z_{12},z_{12},\\ldots,z_{1n},z_{1n})$。散射矩阵 $S$ 按振幅顺序 $(a_{12},b_{12},\\ldots,a_{1n},b_{1n})$ 排列，指标 $(i,0)$ 和 $(i,1)$ 分别对应坐标 $a_{1i}$ 和 $b_{1i}$。其条目如下。\n\n$$\nS_{(i,a),(j,b)} =\n\\begin{cases}\nr_i & a=0,\\ b=1,\\ j=i,\\\\\nr_1 & a=1,\\ b=0,\\ j=i,\\\\\nt_1 & a=1,\\ b=0,\\ j\\ne i,\\\\\n0 & \\text{其他情形}.\n\\end{cases}\n$$\n\n按论文的散射模型，假设 $S$ 是酉矩阵。对任意满足上述条件的参数，薛定谔方法的演化矩阵 $U^S_{S_n}(k)=SD$ 和格林函数方法的演化矩阵 $U^G_{S_n}(k)=DS$ 是否酉相似？等价地，是否存在一个 $2(n-1)$ 阶酉矩阵 $W$，使得\n\n$$\nW(SD)W^\\ast=DS.\n$$",
+      "title": "Andrade–Severini 断言 1：星形图演化映射的酉相似性"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-180231-F07A-AndradeSeveriniStarGraphUnitarySimilarity",
+  "review_scope": {
+    "boundary_cases": "The minimum size n = 2 has one edge and two amplitude coordinates, so the central transmission case is empty. The target requires strictly positive wavenumber and lengths.",
+    "correspondence": {
+      "conclusion": "For every choice satisfying those premises, there is a unitary matrix w indexed by the same amplitude coordinates with w * (S * D) * star w = D * S.",
+      "correspondence": "Leaf i corresponds to the zero-based leaf index i − 2. The second Fin component selects a or b. The entries and product order in the frozen README and Lean agree with the paper under this identification.",
+      "definitions": "Page 3 Eqs. (9)–(12) and (16)–(18) give the amplitude order, the scattering entries, the repeated propagation phases and the two products. They agree with the two Lean matrix definitions on Fin (n − 1) × Fin 2.",
+      "hypotheses": "The frozen statement uses the paper’s metric-star setting at positive real k with positive real edge lengths and unitary global scattering. Equation (5) and page 3 supply the scattering premise at the chosen k.",
+      "reviewer": "site-review-vUqFUMrmbyz5BCQkRItTVo9lcULZwdc9mvPoMPeHpVg",
+      "scope": "The scope is the two matrices of the quantum star model in Claim 1 for all n ≥ 2. The physical boundary-condition derivation is represented by the fixed-k unitary scattering premise.",
+      "source_statement": "Claim 1 on page 4 of arXiv:1808.01154v2 asserts that the two quantum star-graph evolution maps are unitarily similar. The ensuing paragraph states the intended generality in n."
+    },
+    "dependencies": "The frozen Lean file imports Mathlib and supplies both local definitions. The source correspondence uses the paper’s equations and Claim 1. The separately prepared Solution imports the pinned TrureTuring result.",
+    "domains": "The size is natural, the two-dimensional coordinate label and the leaf label are finite types, the amplitudes are complex, the phase parameters are real, and the evolution and conjugating matrices have complex entries.",
+    "nonvacuity": "For every n ≥ 2 take k and all lengths equal to 1, all leaf reflection amplitudes and central reflection equal to 1, and central transmission equal to 0. The resulting S swaps the two amplitudes on each edge and is unitary.",
+    "preparer": "site-publication-10ac0c4a907fc14ae0605f1157f37a1636b6c5c6",
+    "reviewer": "site-review-vUqFUMrmbyz5BCQkRItTVo9lcULZwdc9mvPoMPeHpVg",
+    "source_sha256": "bef58966ca5837fde5c732c4b83d90bc2b7c559c0130b1c971fc0b6c23bb6002",
+    "target_digest": "c42f145714c8504f40ae02028bcf6999d21aadc84491158d38dc4f7f686ac7f1"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Fabiano M. Andrade",
+      "Simone Severini"
+    ],
+    "locator": "arXiv:1808.01154v2, Claim 1 and the following paragraph, p. 4, left column. The evolution maps are defined by Eqs. (11), (12), and (18) on p. 3.",
+    "path": "README.md",
+    "prior_credit": "Andrade and Severini state Claim 1 on p. 4, describe the general-n proof as unknown and report Specht checks for n = 2, 3, 4, 5. Their Theorem 1 on the same page already proves equality of the spectra with multiplicities. Both matrices are unitary by the discussion on p. 3. The finite-dimensional spectral theorem therefore gives their unitary similarity by pairing orthonormal eigenbases with matching eigenvalues. The cited fixed TrureTuring theorem proves the displayed conjugation for all complex scattering amplitudes and real wavenumbers and edge parameters.",
+    "revision": "10ac0c4a907fc14ae0605f1157f37a1636b6c5c6",
+    "sha256": "bef58966ca5837fde5c732c4b83d90bc2b7c559c0130b1c971fc0b6c23bb6002"
+  },
+  "source_digest": "bef58966ca5837fde5c732c4b83d90bc2b7c559c0130b1c971fc0b6c23bb6002",
+  "sources": {
+    "README.md": {
+      "sha256": "bef58966ca5837fde5c732c4b83d90bc2b7c559c0130b1c971fc0b6c23bb6002"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- Vertex scattering in the order (a₁₂, b₁₂, …, a₁ₙ, b₁ₙ). -/\nnoncomputable def AndradeSeveriniClaim1.scatteringMatrix {n : ℕ}\n    (r : Fin (n - 1) → ℂ) (r1 t1 : ℂ) :\n    Matrix (Fin (n - 1) × Fin 2) (Fin (n - 1) × Fin 2) ℂ :=\n  fun p q =>\n    if p.2 = 0 then\n      if q.1 = p.1 ∧ q.2 = 1 then r p.1 else 0\n    else if q.2 = 1 then 0 else if q.1 = p.1 then r1 else t1\n\n/-- Both amplitude coordinates on an edge acquire the same propagation phase. -/\nnoncomputable def AndradeSeveriniClaim1.propagationMatrix {n : ℕ}\n    (k : ℝ) (ℓ : Fin (n - 1) → ℝ) :\n    Matrix (Fin (n - 1) × Fin 2) (Fin (n - 1) × Fin 2) ℂ :=\n  Matrix.diagonal fun p => Complex.exp (Complex.I * k * ℓ p.1)\n\n/-- Andrade–Severini, arXiv:1808.01154v2, Claim 1 in the quantum star-graph setting. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 2 ≤ n → ∀ (r : Fin (n - 1) → ℂ) (r1 t1 : ℂ) (k : ℝ)\n    (ℓ : Fin (n - 1) → ℝ),\n    0 < k →\n    (∀ i, 0 < ℓ i) →\n    AndradeSeveriniClaim1.scatteringMatrix r r1 t1 ∈\n      Matrix.unitaryGroup (Fin (n - 1) × Fin 2) ℂ →\n    ∃ w ∈ Matrix.unitaryGroup (Fin (n - 1) × Fin 2) ℂ,\n      w * (AndradeSeveriniClaim1.scatteringMatrix r r1 t1 *\n        AndradeSeveriniClaim1.propagationMatrix k ℓ) * star w =\n        AndradeSeveriniClaim1.propagationMatrix k ℓ *\n          AndradeSeveriniClaim1.scatteringMatrix r r1 t1\n",
+    "state": "preparing",
+    "target_digest": "c42f145714c8504f40ae02028bcf6999d21aadc84491158d38dc4f7f686ac7f1"
+  },
+  "target_id": "proposition"
+}
