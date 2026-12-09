@@ -9,5 +9,34 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-180231-F07A-AndradeSeveriniStarGraphUnitarySimilarity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "Take a star with $n\\ge 2$ vertices, center $1$, and leaves $2,\\ldots,n$. For each leaf $i$, let $\\ell_{1i}>0$ be the edge length and let $r_i\\in\\mathbb C$ be its reflection amplitude. Let $r_1,t_1\\in\\mathbb C$ be the common reflection and transmission amplitudes at the center, and fix a real wavenumber $k>0$.\n\nPut $z_{1i}=e^{\\mathrm i k\\ell_{1i}}$ and $D=\\operatorname{diag}(z_{12},z_{12},\\ldots,z_{1n},z_{1n})$. In the amplitude order $(a_{12},b_{12},\\ldots,a_{1n},b_{1n})$, the scattering matrix $S$ is defined by the entries below. The indices $(i,0)$ and $(i,1)$ select the coordinates $a_{1i}$ and $b_{1i}$, respectively.\n\n$$\nS_{(i,a),(j,b)} =\n\\begin{cases}\nr_i & a=0,\\ b=1,\\ j=i,\\\\\nr_1 & a=1,\\ b=0,\\ j=i,\\\\\nt_1 & a=1,\\ b=0,\\ j\\ne i,\\\\\n0 & \\text{otherwise}.\n\\end{cases}\n$$\n\nAssume $S$ is unitary, as required by the paper’s scattering model. For every such choice, are the Schrödinger evolution matrix $U^S_{S_n}(k)=SD$ and the Green’s-function evolution matrix $U^G_{S_n}(k)=DS$ unitarily similar? Equivalently, does there exist a unitary matrix $W$ of size $2(n-1)$ such that\n\n$$\nW(SD)W^\\ast=DS.\n$$",
+          "title": "Andrade–Severini Claim 1 on unitary similarity of star-graph evolution maps",
+          "value": "Unitary similarity identifies the two evolution matrices by a unitary change of coordinates and transports eigenspaces between the Schrödinger and Green’s-function descriptions of the same quantum star."
+        },
+        "zh": {
+          "statement": "设星形图有 $n\\ge 2$ 个顶点，中心为 $1$，叶顶点为 $2,\\ldots,n$。对每个叶顶点 $i$，令 $\\ell_{1i}>0$ 为边长，$r_i\\in\\mathbb C$ 为该叶顶点的反射振幅。令 $r_1,t_1\\in\\mathbb C$ 为中心处各入射边共用的反射振幅和各不同边之间共用的透射振幅。取实波数 $k>0$。\n\n令 $z_{1i}=e^{\\mathrm i k\\ell_{1i}}$ 及 $D=\\operatorname{diag}(z_{12},z_{12},\\ldots,z_{1n},z_{1n})$。散射矩阵 $S$ 按振幅顺序 $(a_{12},b_{12},\\ldots,a_{1n},b_{1n})$ 排列，指标 $(i,0)$ 和 $(i,1)$ 分别对应坐标 $a_{1i}$ 和 $b_{1i}$。其条目如下。\n\n$$\nS_{(i,a),(j,b)} =\n\\begin{cases}\nr_i & a=0,\\ b=1,\\ j=i,\\\\\nr_1 & a=1,\\ b=0,\\ j=i,\\\\\nt_1 & a=1,\\ b=0,\\ j\\ne i,\\\\\n0 & \\text{其他情形}.\n\\end{cases}\n$$\n\n按论文的散射模型，假设 $S$ 是酉矩阵。对任意满足上述条件的参数，薛定谔方法的演化矩阵 $U^S_{S_n}(k)=SD$ 和格林函数方法的演化矩阵 $U^G_{S_n}(k)=DS$ 是否酉相似？等价地，是否存在一个 $2(n-1)$ 阶酉矩阵 $W$，使得\n\n$$\nW(SD)W^\\ast=DS.\n$$",
+          "title": "Andrade–Severini 断言 1：星形图演化映射的酉相似性",
+          "value": "酉相似性给出了同一量子星形图的两种演化矩阵之间的酉坐标变换，可在薛定谔方法与格林函数方法之间对应各个特征空间。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Fabiano M. Andrade",
+          "Simone Severini"
+        ],
+        "locator": "arXiv:1808.01154v2, Claim 1 and the following paragraph, p. 4, left column. The evolution maps are defined by Eqs. (11), (12), and (18) on p. 3.",
+        "path": "README.md",
+        "prior_credit": "Andrade and Severini state Claim 1 on p. 4, describe the general-n proof as unknown and report Specht checks for n = 2, 3, 4, 5. Their Theorem 1 on the same page already proves equality of the spectra with multiplicities. Both matrices are unitary by the discussion on p. 3. The finite-dimensional spectral theorem therefore gives their unitary similarity by pairing orthonormal eigenbases with matching eigenvalues. The cited fixed TrureTuring theorem proves the displayed conjugation for all complex scattering amplitudes and real wavenumbers and edge parameters.",
+        "revision": "10ac0c4a907fc14ae0605f1157f37a1636b6c5c6",
+        "sha256": "bef58966ca5837fde5c732c4b83d90bc2b7c559c0130b1c971fc0b6c23bb6002"
+      },
+      "state": "preparing",
+      "target_digest": "c42f145714c8504f40ae02028bcf6999d21aadc84491158d38dc4f7f686ac7f1"
+    }
+  }
 }
